@@ -1175,7 +1175,7 @@ impl<'t> HashedReader<'t> {
                 hash_bytes_start,
                 // Check correctness
                 data_length.map_or(0, |v| {
-                    hash_bytes_start + (v.0 as usize).div_ceil(HASH_ENTRIES_IN_PAGE) * 4096 - 1
+                    hash_bytes_start + (v.0 as usize).div_ceil(HASH_ENTRIES_IN_PAGE) * 4096 - 1 + 4096
                 }),
             );
             ChannelReader {

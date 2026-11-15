@@ -34,7 +34,7 @@ pub async fn run(
         Some("Silent".to_string()),
         "000000004424da1f".to_string(),
         &[(
-            "scope=service::user.auth.xboxlive.com::mbi_ssl&api-version=2.0&clientid=000000004424da1f".to_owned(),
+            "scope=service::user.auth.xboxlive.com::mbi_ssl&api-version=2.0&clientid=000000004424da1f&ssoappgroup=none".to_owned(),
             Some(soap::PolicyReference::token_broker()),
         )],
     )
@@ -42,8 +42,8 @@ pub async fn run(
     .expect("Failed to get ms user token");
 
     let user_token: Token = match user_token {
-        ExchangeUserTokenOutcome::Fault(_) => {
-            eprintln!("Failed to get exchange MS token");
+        ExchangeUserTokenOutcome::Fault(e) => {
+            eprintln!("Failed to get exchange MS token {:?}", e);
             panic!("TODO");
         }
         ExchangeUserTokenOutcome::Issued(
